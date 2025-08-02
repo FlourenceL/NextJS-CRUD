@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlserver"
+  url      = env("DATABASE_URL")
+}
+
+model MstBookType {
+  Id       Int     @id(map: "PK__MstBookT__3214EC073F569088") @default(autoincrement())
+  BookType String? @db.NVarChar(255)
+}
+
+model MstLibrarian {
+  Id            Int     @id(map: "PK__MstLibra__3214EC07A306C9F6") @default(autoincrement())
+  LibrarianName String? @db.NVarChar(255)
+}
+
+model MstStudent {
+  Id          Int     @id(map: "PK__MstStude__3214EC072753395E") @default(autoincrement())
+  StudentName String? @db.NVarChar(255)
+}
+
+model TrnBorrowLine {
+  Id          Int     @id(map: "PK__TrnBorro__3214EC07852CE663") @default(autoincrement())
+  StudentId   Int?
+  BookTitle   String? @db.NVarChar(255)
+  BookTypeId  Int?
+  LibrarianId Int?
+}
